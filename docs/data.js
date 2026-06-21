@@ -31,6 +31,9 @@ window.GUIDE_DATA = {
 
   categories: [
     { id: "basics",     name: "入門基礎",      icon: "🧭", desc: "第一次用 Revit 必懂的操作" },
+    { id: "arch",       name: "建築建模",      icon: "🏛️", desc: "牆、樓板、屋頂、門窗、樓梯、帷幕牆" },
+    { id: "structure",  name: "結構建模",      icon: "🏗️", desc: "結構柱、樑、樓板、基礎、鋼構" },
+    { id: "massing",    name: "量體與場地",    icon: "⛰️", desc: "概念量體、由量體生成建築、地形" },
     { id: "view",       name: "視圖與顯示",    icon: "👁️", desc: "看不到東西、顯示設定問題" },
     { id: "cad",        name: "CAD 匯入",      icon: "📐", desc: "匯入 / 連結 CAD 與疑難排解" },
     { id: "mep",        name: "MEP 機電建模",  icon: "🔧", desc: "風管、水管、電氣管線建模" },
@@ -95,6 +98,567 @@ window.GUIDE_DATA = {
         "若 ZA 後只看到「一個很小的點」,代表有東西離專案原點非常遠 — 多半是 CAD 座標問題,見「CAD 座標離原點太遠」。"
       ],
       related: ["cad-coordinate","cad-not-visible"]
+    },
+    {
+      id: "modeling-workflow",
+      category: "basics",
+      title: "從零開始：把一棟建築蓋起來的順序",
+      level: "新手",
+      keywords: ["建模順序","怎麼開始","從零開始","流程","起手式","新專案","蓋房子","建構建築","建模流程","步驟","first model","workflow","怎麼建模","建築怎麼做","樓蓋起來"],
+      summary: "第一次建模不知從何下手?照這個順序做:標高 → 軸網 → 柱 → 樑/基礎 → 牆 → 樓板 → 門窗 → 屋頂 → 樓梯/天花板 → 機電。",
+      steps: [
+        "① 標高 (Level):先在立面/剖面定義每一層的樓高(見「標高 Level」)。",
+        "② 軸網 (Grid):在平面拉出柱列定位線,結構與牆都對著它走(見「軸網 Grid」)。",
+        "③ 結構柱 (Column):放在軸線交點上,設定底部/頂部標高(見「結構柱」)。",
+        "④ 結構樑 / 基礎:柱與柱之間架樑,地面層配置基礎(見「結構樑」「基礎」)。",
+        "⑤ 牆 (Wall):沿軸網與隔間畫外牆與內牆(見「牆 Wall」)。",
+        "⑥ 樓板 (Floor):每層畫樓板,草圖封閉後完成(見「樓板 Floor」)。",
+        "⑦ 門窗 (Door / Window):放在牆上,會自動開洞(見「放置門」「放置窗」)。",
+        "⑧ 屋頂 (Roof):最頂層用跡線建立屋頂(見「屋頂 Roof」)。",
+        "⑨ 樓梯 / 天花板 / 房間:補上垂直動線與室內元素(見「樓梯」「天花板」「房間」)。",
+        "⑩ 機電 (MEP):建築/結構底定後再進機電管線(見「MEP 建模前準備」)。"
+      ],
+      tips: [
+        "口訣:先定位(標高、軸網),再骨架(柱、樑、基礎),後皮殼(牆、板、屋頂),最後填充(門窗、樓梯、機電)。",
+        "標高與軸網是所有元件的「定位基準」,務必最先建立、確認無誤後再往下做。"
+      ],
+      warnings: [
+        "順序顛倒(例如先畫牆才補軸網)會讓後面對位很痛苦,且不易維護。"
+      ],
+      related: ["levels","grids","structural-column","create-wall","create-floor","mep-prep"]
+    },
+    {
+      id: "levels",
+      category: "basics",
+      title: "標高 / 樓層 Level(設定樓高)",
+      level: "新手",
+      shortcut: "LL",
+      path: "建築 (Architecture) / 結構 (Structure) → 基準面 (Datum) → 標高 (Level)",
+      keywords: ["標高","樓層","Level","LL","樓高","層高","FL","1F","2F","建立樓層","樓地板高度","樓層高度","datum","新增樓層","加一層"],
+      summary: "標高代表每一層樓的高度基準,是所有建築/結構元件的垂直定位依據,要在「立面」或「剖面」視圖裡建立。",
+      steps: [
+        "打開任一「立面 (Elevation)」或「剖面 (Section)」視圖(平面看不到標高)。",
+        "點「建築 / 結構」頁籤 → 基準面 → 標高 (Level),或鍵盤輸入 LL。",
+        "在既有標高上方/下方點兩點畫出新標高線,可直接輸入與下層的高差。",
+        "雙擊標高名稱與數值改名(例:2F、RF)與調整高程。",
+        "藍色的標高頭代表「有對應的樓層平面視圖」;黑色代表沒有。"
+      ],
+      tips: [
+        "用「複製 / 陣列」產生的標高不會自動建立平面視圖 — 到「視圖 (View) → 平面視圖 (Plan Views) → 樓層平面 (Floor Plan)」把它補上。",
+        "命名與專案瀏覽器一致(1F、2F…)後續排序、出圖都比較整齊。"
+      ],
+      warnings: [
+        "刪除標高會連帶刪掉「依附在該標高上」的視圖與元件,刪除前務必確認。"
+      ],
+      related: ["grids","modeling-workflow","view-range","structural-column"]
+    },
+    {
+      id: "grids",
+      category: "basics",
+      title: "軸網 / 軸線 Grid(柱列定位)",
+      level: "新手",
+      shortcut: "GR",
+      path: "建築 (Architecture) / 結構 (Structure) → 基準面 (Datum) → 軸網 (Grid)",
+      keywords: ["軸網","軸線","格線","Grid","GR","定位線","柱列","1 2 3","A B C","建立軸網","對齊軸線","datum","柱中心線"],
+      summary: "軸網是平面上的定位骨架,柱、樑、牆都對著軸線配置,協調與標註時也靠它溝通位置。",
+      steps: [
+        "切換到要建立的「樓層平面」視圖。",
+        "點「建築 / 結構」頁籤 → 基準面 → 軸網 (Grid),或鍵盤輸入 GR。",
+        "點起點 → 終點畫出第一條軸線,Revit 會自動編號(1、2、3 或 A、B、C)。",
+        "繼續畫其餘軸線;用「複製 (CO)」搭配輸入間距可快速排出等距柱列。",
+        "雙擊軸線頭可改編號(數字向上、英文字母向左是常見慣例)。"
+      ],
+      tips: [
+        "拖曳軸線端點的圈圈可調整「3D 影響範圍」,讓各層平面/立面都能看到同一條軸線。",
+        "先把軸網建好鎖定,之後柱、樑、牆對齊軸線就會又快又準。"
+      ],
+      warnings: [
+        "軸線在某些視圖看不到時,多半是端點 2D 範圍被拉到視圖外,或被「可見性/圖形」關掉。"
+      ],
+      related: ["levels","modeling-workflow","structural-column","structural-beam"]
+    },
+
+    /* ---------- 建築建模 ---------- */
+    {
+      id: "create-wall",
+      category: "arch",
+      title: "如何建立牆 Wall",
+      level: "新手",
+      shortcut: "WA",
+      path: "建築 (Architecture) → 建立 (Build) → 牆 (Wall)",
+      keywords: ["牆","wall","WA","隔間","外牆","內牆","建立牆","畫牆","牆壁","隔間牆","基本牆","疊牆","牆體","怎麼畫牆"],
+      summary: "牆是建築最基本的構件。選好牆類型與高度後沿著軸網/隔間線畫出即可,門窗會以它為宿主。",
+      steps: [
+        "切換到要畫牆的樓層平面。",
+        "點「建築」頁籤 → 牆 (Wall) → 建築牆,或鍵盤輸入 WA。",
+        "在性質面板選「牆類型」(例:外牆、隔間),不合用可「編輯類型 → 複製」改厚度與材料。",
+        "設定「底部限制」(放在哪一層)與「頂部限制」(連到上層標高,或設未連接高度)。",
+        "選「定位線 (Location Line)」(牆中心線 / 面層面…),沿軸網點起點 → 終點繪製。",
+        "畫完按 Esc;需要時按空白鍵可翻轉牆的內外方向。"
+      ],
+      tips: [
+        "「編輯結構 (Edit Structure)」可調整牆的各層材料與厚度(疊合牆)。",
+        "外牆建議連到上層標高,牆高才會隨樓高自動變動。"
+      ],
+      warnings: [
+        "門窗、插座等需要「牆」當宿主;沒有牆就放不上去,見「放置門」「放置窗」。"
+      ],
+      related: ["place-door","place-window","create-floor","curtain-wall","grids"]
+    },
+    {
+      id: "create-floor",
+      category: "arch",
+      title: "如何建立樓板 Floor",
+      level: "新手",
+      path: "建築 (Architecture) → 建立 (Build) → 樓板 (Floor)",
+      keywords: ["樓板","floor","板","地板","建立樓板","畫樓板","樓地板","建築樓板","怎麼畫樓板","slab","樓面"],
+      summary: "樓板用「草圖邊界」建立:畫一圈封閉的輪廓線,完成後就生成該層的板。",
+      steps: [
+        "切換到要放樓板的樓層平面。",
+        "點「建築」頁籤 → 樓板 (Floor) → 建築樓板。",
+        "進入草圖模式,用「邊界線 (Boundary Line)」沿外牆內緣/軸網畫出一圈「封閉」輪廓(可用「拾取牆」快速貼牆)。",
+        "在性質面板確認樓板類型、所在標高與「自標高的高度偏移」。",
+        "按綠色勾勾「完成編輯模式」生成樓板。",
+        "到 3D / 剖面確認厚度與高度。"
+      ],
+      tips: [
+        "用「拾取線 / 拾取牆」可快速描邊,比一條條畫快很多。",
+        "做洩水坡(如陽台、衛浴)可用「修改子元素」或加「分割線」調整局部高程。"
+      ],
+      warnings: [
+        "草圖輪廓必須完全封閉、不能交叉或有缺口,否則無法完成。"
+      ],
+      related: ["create-wall","structural-floor","create-roof","modeling-workflow"]
+    },
+    {
+      id: "create-roof",
+      category: "arch",
+      title: "如何建立屋頂 Roof",
+      level: "新手",
+      path: "建築 (Architecture) → 建立 (Build) → 屋頂 (Roof) → 跡線屋頂 (Roof by Footprint)",
+      keywords: ["屋頂","roof","RF","斜屋頂","平屋頂","建立屋頂","跡線屋頂","坡頂","屋面","怎麼做屋頂","roof by footprint"],
+      summary: "最常用「跡線屋頂」:在最頂層畫一圈封閉邊界,設定哪幾邊有坡度,即生成屋頂。",
+      steps: [
+        "切換到屋頂所在的樓層平面(通常是最高層或女兒牆層)。",
+        "點「建築」頁籤 → 屋頂 → 「跡線建立屋頂 (Roof by Footprint)」。",
+        "沿外牆畫出封閉的屋頂邊界。",
+        "選取邊界線,在選項列勾/取消「定義坡度 (Defines Slope)」,並設定坡度角度。",
+        "設定屋頂類型、底部標高與自標高偏移。",
+        "按勾勾完成;3D 檢視造型,需要可用「接合/不接合屋頂」與牆「附著至屋頂」收邊。"
+      ],
+      tips: [
+        "要做平屋頂:把所有邊界線都取消「定義坡度」即可。",
+        "牆要貼齊斜屋頂:選牆 → 「附著頂部/底部 (Attach Top/Base)」再點屋頂。"
+      ],
+      warnings: [
+        "邊界沒封閉或多條坡度線打架會做不出屋頂或造型錯亂。"
+      ],
+      related: ["create-wall","create-floor","conceptual-mass"]
+    },
+    {
+      id: "place-door",
+      category: "arch",
+      title: "放置門 Door",
+      level: "新手",
+      shortcut: "DR",
+      path: "建築 (Architecture) → 建立 (Build) → 門 (Door)",
+      keywords: ["門","door","DR","放置門","開門","門洞","裝門","怎麼放門","門扇","載入門","place door"],
+      summary: "門是「以牆為宿主」的元件,點在牆上會自動開洞並放入門。",
+      steps: [
+        "切換到平面視圖,點「建築」頁籤 → 門 (Door),或輸入 DR。",
+        "在性質面板選門的類型/尺寸;沒有想要的就「載入族群 (Load Family)」匯入。",
+        "把游標移到「牆」上,Revit 會預覽開口位置,點一下放置。",
+        "放置時按空白鍵可切換開門方向(左右/內外)。",
+        "輸入暫時尺寸或加「對齊標註」鎖定門到軸線/牆邊的距離。"
+      ],
+      tips: [
+        "要編號可用「標記 (Tag)」;批次放置時先決定好類型再連續點。"
+      ],
+      warnings: [
+        "門必須放在牆上 — 沒有牆當宿主就無法放置(這也是複製到沒牆的樓層會遺失的原因)。"
+      ],
+      related: ["place-window","create-wall","place-component","mep-copy-issues"]
+    },
+    {
+      id: "place-window",
+      category: "arch",
+      title: "放置窗 Window",
+      level: "新手",
+      shortcut: "WN",
+      path: "建築 (Architecture) → 建立 (Build) → 窗 (Window)",
+      keywords: ["窗","window","WN","放置窗","開窗","窗戶","窗洞","裝窗","怎麼放窗","載入窗","place window","窗台高"],
+      summary: "窗和門一樣以牆為宿主,點在牆上自動開洞;窗台高度用「台度高度 (Sill Height)」控制。",
+      steps: [
+        "平面視圖點「建築」頁籤 → 窗 (Window),或輸入 WN。",
+        "選窗類型/尺寸,沒有就「載入族群」匯入。",
+        "移到牆上預覽,點一下放置。",
+        "在性質面板設定「台度高度 (Sill Height)」決定窗台離樓板的高度。",
+        "用暫時尺寸/對齊標註鎖定水平位置。"
+      ],
+      tips: [
+        "立面或剖面視圖比較容易精準調整窗台與窗高。"
+      ],
+      warnings: [
+        "窗一樣需要牆當宿主;牆刪掉,窗會跟著消失。"
+      ],
+      related: ["place-door","create-wall","place-component"]
+    },
+    {
+      id: "create-ceiling",
+      category: "arch",
+      title: "如何建立天花板 Ceiling",
+      level: "新手",
+      path: "建築 (Architecture) → 建立 (Build) → 天花板 (Ceiling)",
+      keywords: ["天花板","ceiling","建立天花板","輕鋼架","天花","平頂","自動天花板","ceiling plan","天花高度","怎麼做天花板"],
+      summary: "天花板可在「天花板平面」自動偵測房間範圍生成,或自行畫草圖;高度用離樓層的偏移設定。",
+      steps: [
+        "在專案瀏覽器打開該層的「天花板平面 (Ceiling Plan)」。",
+        "點「建築」頁籤 → 天花板 (Ceiling)。",
+        "用「自動天花板」時,把游標移到由牆圍成的房間內,點一下即自動生成。",
+        "或改用「繪製天花板」自己畫封閉邊界。",
+        "在性質面板設定天花板類型與「自標高的高度偏移」(天花板高度)。"
+      ],
+      tips: [
+        "輕鋼架天花的格柵方向/原點可進入草圖用「旋轉/對齊」調整。",
+        "灑水頭、燈具常以天花板為宿主,天花板要先建立好。"
+      ],
+      warnings: [
+        "自動天花板找不到房間,通常是牆沒有完全圍合 — 補牆或改用手動繪製。"
+      ],
+      related: ["create-wall","create-room","place-component","create-fire-pipe"]
+    },
+    {
+      id: "create-stairs",
+      category: "arch",
+      title: "如何建立樓梯 Stair",
+      level: "新手",
+      path: "建築 (Architecture) → 樓梯坡道 (Circulation) → 樓梯 (Stair)",
+      keywords: ["樓梯","stair","樓梯間","建立樓梯","畫樓梯","梯段","級高","級深","怎麼做樓梯","stair by component","樓梯做法"],
+      summary: "用「依元件建立樓梯」設定起訖標高與寬度,直接拉出梯段,欄杆會一併自動產生。",
+      steps: [
+        "切換到下層的樓層平面。",
+        "點「建築」頁籤 → 樓梯 (Stair)(依元件)。",
+        "在性質面板設定「底部標高」與「頂部標高」,Revit 會依樓高算出需要的階數。",
+        "選「梯段 (Run)」工具,設定梯寬,在平面上點起點 → 拖到出現「剩餘 0」即一個梯段完成。",
+        "需要轉折就再拉一段或加「平台 (Landing)」。",
+        "按勾勾完成;欄杆會自動沿樓梯生成(見「欄杆」)。"
+      ],
+      tips: [
+        "級高/級深、梯寬等規則在「編輯類型」裡調整,符合法規後再大量套用。",
+        "到剖面檢查「樓梯淨高(頭頂淨空)」是否足夠。"
+      ],
+      warnings: [
+        "起訖標高設錯,階數會算錯,梯段會接不到上層樓板。"
+      ],
+      related: ["railing","create-floor","levels"]
+    },
+    {
+      id: "railing",
+      category: "arch",
+      title: "如何建立欄杆 Railing",
+      level: "新手",
+      path: "建築 (Architecture) → 樓梯坡道 (Circulation) → 欄杆 (Railing)",
+      keywords: ["欄杆","railing","扶手","護欄","建立欄杆","樓梯欄杆","陽台欄杆","怎麼做欄杆","handrail","guardrail"],
+      summary: "欄杆可在建立樓梯時自動產生,也能單獨「放在主體上」(樓梯/樓板)或自行繪製路徑。",
+      steps: [
+        "點「建築」頁籤 → 欄杆 (Railing)。",
+        "「放置在主體上 (Place on Host)」:直接點樓梯或樓板邊,欄杆即依附生成。",
+        "或選「繪製路徑 (Sketch Path)」自己畫欄杆走向,完成後設定主體。",
+        "在性質面板/編輯類型選欄杆類型、扶手高度與立柱間距。"
+      ],
+      tips: [
+        "樓梯自帶的欄杆可直接選取後換類型,不必刪掉重做。"
+      ],
+      warnings: [
+        "繪製路徑必須連續;路徑與主體沒對好,欄杆會浮空或高度怪異。"
+      ],
+      related: ["create-stairs","create-floor"]
+    },
+    {
+      id: "curtain-wall",
+      category: "arch",
+      title: "帷幕牆 Curtain Wall(玻璃帷幕)",
+      level: "進階",
+      path: "建築 (Architecture) → 牆 (Wall) → 類型:帷幕牆 (Curtain Wall)",
+      keywords: ["帷幕牆","curtain wall","玻璃帷幕","幕牆","帷幕系統","豎框","mullion","curtain grid","分割","建立帷幕牆","玻璃牆"],
+      summary: "帷幕牆是一種特殊牆類型,由帷幕嵌板組成,再用「帷幕網格」分割、用「豎框」加上框料。",
+      steps: [
+        "點「建築」頁籤 → 牆 (Wall),牆類型選「帷幕牆 (Curtain Wall)」,像畫牆一樣畫出範圍。",
+        "用「帷幕網格 (Curtain Grid)」在帷幕牆上加水平/垂直分割線,切出嵌板。",
+        "用「豎框 (Mullion)」點網格線,加上鋁框料。",
+        "選單一嵌板可換成玻璃、實心板,或「嵌入一道門/窗」。"
+      ],
+      tips: [
+        "規則的分割可在「編輯類型」設定固定間距,系統自動均分。",
+        "也能用「面帷幕系統 (Curtain System by Face)」貼在量體曲面上(見「由量體生成建築」)。"
+      ],
+      warnings: [
+        "嵌板要先解鎖才能單獨替換;直接刪嵌板可能影響整片網格。"
+      ],
+      related: ["create-wall","mass-to-building","place-window"]
+    },
+    {
+      id: "place-component",
+      category: "arch",
+      title: "放置元件 / 載入族群 Component & Family",
+      level: "新手",
+      shortcut: "CM",
+      path: "建築 (Architecture) → 建立 (Build) → 元件 (Component) → 放置元件 / 載入族群",
+      keywords: ["元件","族群","family","component","CM","載入族群","load family","放置家具","設備","傢俱","rfa","怎麼放東西","放模型","族庫"],
+      summary: "家具、設備、衛浴等都是「族群 (Family)」;沒有想要的就先「載入族群」,再用「放置元件」擺上去。",
+      steps: [
+        "點「建築」頁籤 → 元件 (Component) → 放置元件,或輸入 CM。",
+        "在類型選擇器找要的族群;找不到就點「載入族群 (Load Family)」匯入 .rfa。",
+        "在視圖中點一下放置;按空白鍵可旋轉方向。",
+        "用暫時尺寸/對齊標註定位。"
+      ],
+      tips: [
+        "區分宿主類型:有些族群要放在牆/天花/樓板上(以宿主為基準),有些是自由放置的。",
+        "Revit 內建族庫 + 廠商提供的 .rfa,是擴充模型內容最快的方式。"
+      ],
+      warnings: [
+        "以牆/天花為宿主的設備,複製到沒有宿主的樓層會出現 Host Missing 而遺失,見「MEP 複製常見問題」。"
+      ],
+      related: ["place-door","place-window","mep-copy-issues","create-ceiling"]
+    },
+    {
+      id: "create-room",
+      category: "arch",
+      title: "房間與面積 Room",
+      level: "新手",
+      shortcut: "RM",
+      path: "建築 (Architecture) → 房間與面積 (Room & Area) → 房間 (Room)",
+      keywords: ["房間","room","RM","面積","空間","建立房間","房間標記","坪數","面積計算","怎麼算面積","room tag","空間名稱"],
+      summary: "房間用「房間邊界元件」(牆等)圍出範圍,自動計算面積,並可標記名稱與編號、做面積統計。",
+      steps: [
+        "確認周圍牆是「房間邊界 (Room Bounding)」(牆性質可開關)。",
+        "點「建築」頁籤 → 房間 (Room),或輸入 RM。",
+        "把游標移到由牆圍成的空間,點一下放置房間。",
+        "雙擊房間標記輸入名稱與編號(例:客廳、101)。",
+        "之後可用「房間標記 (Tag Room)」補標記,或建明細表統計面積。"
+      ],
+      tips: [
+        "缺少邊界時可用「房間分隔線 (Room Separation Line)」手動補界線(例如開放空間)。"
+      ],
+      warnings: [
+        "牆沒圍合或邊界沒設好,房間會「溢出 (Not Enclosed)」,面積算不出來。"
+      ],
+      related: ["create-wall","create-ceiling"]
+    },
+
+    /* ---------- 結構建模 ---------- */
+    {
+      id: "structural-column",
+      category: "structure",
+      title: "結構柱 Structural Column",
+      level: "新手",
+      path: "結構 (Structure) → 結構 (Structure) → 柱 (Column) → 結構柱",
+      keywords: ["結構柱","柱","column","structural column","RC柱","鋼柱","建立柱","放柱","軸線交點","怎麼放柱","建築柱差異","柱子"],
+      summary: "結構柱承重,通常放在「軸線交點」上,設定底部與頂部標高即可一次貫穿多層。",
+      steps: [
+        "切換到要放柱的樓層平面,先確認軸網已建立。",
+        "點「結構」頁籤 → 柱 (Column) → 結構柱。",
+        "在類型選擇器選柱型(RC 方柱/圓柱、H 型鋼…),沒有就載入族群。",
+        "選項列設「深度/高度」與底部、頂部標高(讓柱跨越需要的樓層)。",
+        "用「在軸網處 (At Grids)」可框選軸網交點,一次批次放滿所有柱位。",
+        "Esc 結束,到 3D 確認。"
+      ],
+      tips: [
+        "「結構柱」會被干涉檢查視為結構;「建築柱 (Architectural Column)」只是裝飾/包覆用,別搞混。",
+        "用「在軸網處」放柱最快又最準,免得一根根點。"
+      ],
+      warnings: [
+        "底部/頂部標高設錯,柱會太短或穿樓;放完到剖面檢查。"
+      ],
+      related: ["structural-beam","grids","steel-frame","structural-foundation"]
+    },
+    {
+      id: "structural-beam",
+      category: "structure",
+      title: "結構樑 Beam",
+      level: "新手",
+      shortcut: "BM",
+      path: "結構 (Structure) → 結構 (Structure) → 樑 (Beam)",
+      keywords: ["樑","beam","BM","結構樑","大樑","小樑","建立樑","架樑","梁","怎麼放樑","H型鋼樑","RC樑","framing"],
+      summary: "樑連接柱與柱,承載樓板。用「樑」工具沿軸線或在兩柱之間繪製;高度依所在標高的工作平面。",
+      steps: [
+        "切換到該層的「結構平面」,輸入 BM 或點「結構」頁籤 → 樑 (Beam)。",
+        "選樑的類型/斷面(RC 樑、H 型鋼…),沒有就載入族群。",
+        "點起點 → 終點繪製;對著軸線或抓柱中心,接頭會自動對齊。",
+        "用「在軸網上 (On Grids)」可沿選取的軸線批次生成樑。",
+        "需要時在性質調整「起點/終點標高偏移」做降樑。"
+      ],
+      tips: [
+        "大面積規則的次樑可用「樑系統 (Beam System)」自動均佈(見「樑系統與斜撐」)。",
+        "結構平面的顯示是看「結構」用的,畫樑請在結構平面而非建築平面。"
+      ],
+      warnings: [
+        "樑端點沒抓到柱/軸線會懸空或對位不準,放大確認端點。"
+      ],
+      related: ["structural-column","beam-system","grids","steel-frame"]
+    },
+    {
+      id: "beam-system",
+      category: "structure",
+      title: "樑系統與斜撐 Beam System & Brace",
+      level: "進階",
+      path: "結構 (Structure) → 結構 (Structure) → 樑系統 (Beam System) / 斜撐 (Brace)",
+      keywords: ["樑系統","beam system","次樑","均佈","斜撐","brace","支撐","結構系統","桁架","建立樑系統","自動排樑"],
+      summary: "「樑系統」用來在一個區域自動均佈次樑;「斜撐」用於抗側力,通常在框架立面/剖面繪製。",
+      steps: [
+        "樑系統:點「結構」→ 樑系統,框出一個由樑/牆圍成的封閉區域。",
+        "設定樑的方向、間距(固定間距或固定數量)與樑類型,完成後自動均佈次樑。",
+        "斜撐:打開該榀框架的立面或剖面視圖。",
+        "點「結構」→ 斜撐 (Brace),在柱與樑之間斜向點兩點繪製。"
+      ],
+      tips: [
+        "斜撐要在立面/剖面畫,平面上不易抓正確的起訖點。"
+      ],
+      warnings: [
+        "樑系統的邊界區域必須封閉,否則無法生成。"
+      ],
+      related: ["structural-beam","structural-column","steel-frame"]
+    },
+    {
+      id: "structural-floor",
+      category: "structure",
+      title: "結構樓板 / 板 Structural Floor",
+      level: "新手",
+      path: "結構 (Structure) → 結構 (Structure) → 樓板 (Floor: Structural)",
+      keywords: ["結構樓板","結構板","樓板","slab","structural floor","RC板","建立結構板","樓承板","怎麼做結構板","deck"],
+      summary: "結構樓板做法和建築樓板一樣是畫封閉草圖,但屬於結構類別,可承載並參與結構分析。",
+      steps: [
+        "切換到該層結構平面。",
+        "點「結構」頁籤 → 樓板 (Floor) → 結構樓板。",
+        "畫一圈封閉邊界(可拾取樑/牆),確認板類型與厚度。",
+        "設定所在標高與高度偏移,按勾勾完成。"
+      ],
+      tips: [
+        "和建築樓板的差別:結構板帶有結構屬性(鋼筋保護層、可做分析),會被干涉檢查當結構物件。"
+      ],
+      warnings: [
+        "邊界必須封閉;與建築樓板重疊放置會造成版面重複,擇一即可。"
+      ],
+      related: ["create-floor","structural-foundation","structural-beam"]
+    },
+    {
+      id: "structural-foundation",
+      category: "structure",
+      title: "基礎 Foundation(獨立 / 連續 / 筏基)",
+      level: "新手",
+      path: "結構 (Structure) → 基礎 (Foundation) → 獨立 (Isolated) / 牆基礎 (Wall) / 板基礎 (Slab)",
+      keywords: ["基礎","foundation","獨立基礎","footing","連續基礎","條形基礎","wall foundation","筏基","板基礎","mat","pile cap","建立基礎","地基","怎麼做基礎"],
+      summary: "Revit 有三種基礎:獨立基礎(放柱下)、連續/牆基礎(沿牆)、板基礎(筏式基礎)。",
+      steps: [
+        "切換到「基礎平面」或地面層結構平面。",
+        "獨立基礎:點「結構」→ 基礎 → 獨立 (Isolated),選類型後點在「結構柱」下方放置。",
+        "連續基礎:點 基礎 → 牆 (Wall),再點「結構牆」即沿牆生成條形基礎。",
+        "板基礎(筏基):點 基礎 → 板 (Slab),畫封閉邊界生成整片基礎板。",
+        "設定底部標高/深度,到 3D 與剖面確認入土深度。"
+      ],
+      tips: [
+        "獨立基礎要放在「結構柱」上才會對位;先放柱、再放基礎。"
+      ],
+      warnings: [
+        "牆基礎需要的是「結構牆」;一般建築牆不一定能掛載牆基礎。"
+      ],
+      related: ["structural-column","structural-floor","steel-frame"]
+    },
+    {
+      id: "steel-frame",
+      category: "structure",
+      title: "鋼構建模 Steel Framing(鋼柱 / 鋼樑 / 桁架 / 節點)",
+      level: "進階",
+      keywords: ["鋼構","鋼結構","steel","steel framing","鋼柱","鋼樑","H型鋼","SRC","桁架","truss","鋼骨","節點","連接","connection","建立鋼構","怎麼做鋼構"],
+      summary: "鋼構沿用結構柱/樑工具,但載入鋼骨斷面族群(H 型鋼等);桁架用桁架族群,節點用「鋼 (Steel)」頁籤加連接。",
+      steps: [
+        "建議用「結構樣板」開檔,或先「載入族群」匯入鋼骨斷面(W/H 型鋼、角鋼、槽鋼)。",
+        "鋼柱:用「結構柱」選 H 型鋼斷面,放在軸線交點(見「結構柱」)。",
+        "鋼樑:用「樑 (BM)」選鋼骨斷面,在柱間架設(見「結構樑」)。",
+        "桁架:點「結構」→ 桁架 (Truss),選桁架族群沿跨度繪製,自動產生上下弦與腹桿。",
+        "節點 / 連接:在「鋼 (Steel)」頁籤(新版 Revit)選元件後加上鋼結構連接(端板、螺栓、銲接等)與切割。"
+      ],
+      tips: [
+        "鋼骨斷面靠族群提供;先把專案要用的型號載齊,建模時就不必中斷找族群。",
+        "深化設計(節點、螺栓、開孔)在「鋼」頁籤處理,或匯出到 Advance Steel / Tekla。"
+      ],
+      warnings: [
+        "鋼結構連接 (Steel Connections) 需要對應的 Revit 版本/模組;舊版可能沒有「鋼」頁籤。"
+      ],
+      related: ["structural-column","structural-beam","beam-system","structural-foundation"]
+    },
+
+    /* ---------- 量體與場地 ---------- */
+    {
+      id: "conceptual-mass",
+      category: "massing",
+      title: "概念量體 Conceptual Mass",
+      level: "進階",
+      path: "量體與場地 (Massing & Site) → 概念量體 (Conceptual Mass) → 內建量體 (In-Place Mass)",
+      keywords: ["量體","mass","massing","概念量體","conceptual mass","內建量體","in-place mass","體塊","造型","推敲量體","怎麼做量體","形體","building massing"],
+      summary: "量體用來在初期推敲建築外形與體積;畫好輪廓後「建立形狀」即可拉出 3D 體塊。",
+      steps: [
+        "點「量體與場地」頁籤 → 「顯示量體 (Show Mass)」先開啟量體顯示。",
+        "點「內建量體 (In-Place Mass)」並命名,進入量體編輯環境。",
+        "用「線/矩形」畫出底面輪廓,選取後點「建立形狀 (Create Form)」拉出立體。",
+        "拖曳面/邊/點調整造型;可再加輪廓做更複雜的形體。",
+        "完成量體;之後可用「量體樓板」與「面模型」轉成實際建築(見「由量體生成建築」)。"
+      ],
+      tips: [
+        "也可用「量體與場地 → 放置量體」載入外部量體族群 (.rfa)。",
+        "量體適合方案比較階段:快速量算樓地板面積、體積與外型。"
+      ],
+      warnings: [
+        "若關閉「顯示量體」量體會看不到(它預設不出圖),不是模型不見了。"
+      ],
+      related: ["mass-to-building","create-roof","curtain-wall"]
+    },
+    {
+      id: "mass-to-building",
+      category: "massing",
+      title: "由量體生成建築(面模型 by Face)",
+      level: "進階",
+      path: "量體與場地 (Massing & Site) → 面模型 (Model by Face)",
+      keywords: ["面模型","model by face","面牆","wall by face","面樓板","floor by face","面屋頂","roof by face","量體樓板","mass floor","量體生成建築","by face","帷幕系統"],
+      summary: "量體定案後,用「面模型」把量體表面轉成真正的牆、樓板、屋頂、帷幕系統,量體一改、建築可跟著更新。",
+      steps: [
+        "選取量體,點「量體樓板 (Mass Floors)」勾選要產生樓板的標高(供面樓板使用)。",
+        "在「量體與場地 → 面模型」選工具:",
+        "「面牆 (Wall by Face)」點量體的側面 → 生成牆。",
+        "「面樓板 (Floor by Face)」點量體樓板 → 生成樓板。",
+        "「面屋頂 (Roof by Face)」點頂面 → 生成屋頂;「面帷幕系統」點面 → 生成帷幕。",
+        "量體形狀調整後,用「更新成面 (Update to Face)」讓建築構件跟著更新。"
+      ],
+      tips: [
+        "曲面外牆用「面帷幕系統」最方便,自動沿曲面分割嵌板。"
+      ],
+      warnings: [
+        "面樓板要先建立「量體樓板 (Mass Floors)」才能用面樓板生成。"
+      ],
+      related: ["conceptual-mass","curtain-wall","create-wall","create-roof"]
+    },
+    {
+      id: "toposurface",
+      category: "massing",
+      title: "地形 / 場地 Toposurface",
+      level: "進階",
+      path: "量體與場地 (Massing & Site) → 場地建模 (Model Site) → 地形表面 (Toposurface)",
+      keywords: ["地形","場地","toposurface","基地","建立地形","高程點","等高線","建築地坪","building pad","site","整地","怎麼做地形","地形表面"],
+      summary: "地形表面用「放置高程點」或匯入等高線/點檔建立基地;再用「建築地坪」挖出平整的建築基面。",
+      steps: [
+        "點「量體與場地」頁籤 → 地形表面 (Toposurface)。",
+        "用「放置點」逐點輸入高程,或「建立自匯入」用 CAD 等高線/點雲產生地形。",
+        "完成地形表面。",
+        "用「建築地坪 (Building Pad)」在地形上畫範圍,挖出平整的基礎/車道平台。",
+        "可用「子區域 (Subregion)」劃分鋪面材質,或「基地元件」放樹木、人車。"
+      ],
+      tips: [
+        "有測量 CAD/座標檔時,用「建立自匯入」最快、最準。"
+      ],
+      warnings: [
+        "匯入 CAD 建地形前,先確認單位與座標正確(見「CAD 匯入後看不到」相關座標、單位條目)。"
+      ],
+      related: ["conceptual-mass","cad-coordinate","cad-units"]
     },
 
     /* ---------- 視圖與顯示 ---------- */

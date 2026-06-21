@@ -116,7 +116,7 @@
   function renderHome() {
     var html = "" +
       '<div class="hero-hint">💡 <b>怎麼用:</b>在上方搜尋框打你想做的事的關鍵字,中文、英文、快捷鍵都行。試試看:' +
-      ['風管', 'duct', 'CAD 看不到', '干涉檢查', '複製樓層', '坡度'].map(function (x) {
+      ['牆', '標高', '結構柱', '鋼構', '量體', '風管', 'CAD 看不到', '干涉檢查'].map(function (x) {
         return '<span class="ex" data-ex="' + esc(x) + '">' + esc(x) + "</span>";
       }).join("") + "</div>";
 
