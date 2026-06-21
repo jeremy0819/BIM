@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revit BIM 互動操作手冊</title>
+  <meta name="description" content="打關鍵字,看一步一步的 Revit 新手教學:風管、水管、CAD 匯入、干涉檢查、管線協調。">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/" aria-label="回首頁">
+        <span class="brand-mark">📘</span>
+        <span class="brand-text">
+          <strong id="brandTitle">Revit BIM 互動操作手冊</strong>
+          <small id="brandSub">打關鍵字,看一步一步的新手教學</small>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <div class="searchbar">
+    <div class="wrap">
+      <div class="search-box">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="search" type="search" autocomplete="off" autofocus
+               placeholder="輸入功能關鍵字,例如:風管、duct、DT、CAD 看不到、干涉檢查…">
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="清除" hidden>✕</button>
+        <kbd class="slash-hint" aria-hidden="true">/</kbd>
+      </div>
+      <div id="chips" class="chips" role="tablist" aria-label="分類篩選"></div>
+    </div>
+  </div>
+
+  <main id="app" class="wrap" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>資料來源:個人 Revit 操作筆記 · 採資料驅動,於 <code>data.js</code> 即可新增教學 ·
+         <span id="statLine"></span></p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
